@@ -1,0 +1,12 @@
+﻿.venv/
+__pycache__/
+*.pyc
+.streamlit/*
+!.streamlit/
+!.streamlit/config.toml
+models/*.joblib
+data/raw_zips/**/*.zip
+data/extracted/
+outputs/*.csv
+outputs/*.txt
+outputs/*.json

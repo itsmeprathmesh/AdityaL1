@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "suryawatch-ai"
+version = "0.1.0"
+description = "Beginner-friendly solar flare nowcasting prototype for ISRO BAH 2026 PS15."
+requires-python = ">=3.10"
+dependencies = [
+  "pandas>=2.1",
+  "numpy>=1.24",
+  "astropy>=6.0",
+  "cdflib>=1.3",
+  "scipy>=1.11",
+  "scikit-learn>=1.3",
+  "joblib>=1.3",
+  "streamlit>=1.32",
+  "plotly>=5.18",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -1,0 +1,371 @@
+2026-06-28 17:04:31.518 Uvicorn server started on 0.0.0.0:8501
+2026-06-28 17:04:33.797 Did not auto detect external IP.
+Please go to https://docs.streamlit.io/ for debugging hints.
+2026-06-29 14:54:39.779 Error parsing config toml. This is most likely due to a syntax error in the config.toml file. Please fix it and try again.
+Traceback (most recent call last):
+  File "C:\Users\HP\OneDrive\Desktop\PS 15\.venv\Lib\site-packages\streamlit\config.py", line 2606, in _update_config_with_toml
+    parsed_config_file = toml.loads(raw_toml)
+                         ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\OneDrive\Desktop\PS 15\.venv\Lib\site-packages\toml\decoder.py", line 260, in loads
+    raise TomlDecodeError("Found invalid character in key name: '" +
+toml.decoder.TomlDecodeError: Found invalid character in key name: '['. Try quoting the key name. (line 1 column 2 char 1)
+2026-06-29 15:16:51.380 127.0.0.1:60584 - "GET / HTTP/1.1" 200
+2026-06-29 15:16:51.473 127.0.0.1:52553 - "GET /static/media/SourceSansVF-Upright.ttf.BsWL4Kly.woff2 HTTP/1.1" 200
+2026-06-29 15:16:51.496 127.0.0.1:52553 - "GET /static/css/index.M0-f_CLq.css HTTP/1.1" 200
+2026-06-29 15:16:51.517 127.0.0.1:52553 - "GET /static/js/index.dkY5s53S.js HTTP/1.1" 200
+2026-06-29 15:16:52.639 127.0.0.1:52553 - "GET /_stcore/health HTTP/1.1" 200
+2026-06-29 15:16:52.642 127.0.0.1:54051 - "GET /_stcore/host-config HTTP/1.1" 200
+2026-06-29 15:16:52.982 127.0.0.1:52865 - "WebSocket /_stcore/stream" [accepted]
+2026-06-29 15:16:52.983 connection open
+Exception in callback AppSession._on_scriptrunner_event.<locals>.<lambda>() at C:\Users\HP\OneDrive\Desktop\PS 15\.venv\Lib\site-packages\streamlit\runtime\app_session.py:587
+handle: <Handle AppSession._on_scriptrunner_event.<locals>.<lambda>() at C:\Users\HP\OneDrive\Desktop\PS 15\.venv\Lib\site-packages\streamlit\runtime\app_session.py:587>
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python311\Lib\asyncio\events.py", line 84, in _run
+    self._context.run(self._callback, *self._args)
+  File "C:\Users\HP\OneDrive\Desktop\PS 15\.venv\Lib\site-packages\streamlit\runtime\app_session.py", line 587, in <lambda>
+    lambda: self._handle_scriptrunner_event_on_event_loop(
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\OneDrive\Desktop\PS 15\.venv\Lib\site-packages\streamlit\runtime\app_session.py", line 682, in _handle_scriptrunner_event_on_event_loop
+    msg = self._create_new_session_message(
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\OneDrive\Desktop\PS 15\.venv\Lib\site-packages\streamlit\runtime\app_session.py", line 841, in _create_new_session_message
+    _populate_user_info_msg(imsg.user_info)
+  File "C:\Users\HP\OneDrive\Desktop\PS 15\.venv\Lib\site-packages\streamlit\runtime\app_session.py", line 1339, in _populate_user_info_msg
+    inst = Installation.instance()
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\OneDrive\Desktop\PS 15\.venv\Lib\site-packages\streamlit\runtime\metrics_util.py", line 435, in instance
+    cls._instance = Installation()
+                    ^^^^^^^^^^^^^^
+  File "C:\Users\HP\OneDrive\Desktop\PS 15\.venv\Lib\site-packages\streamlit\runtime\metrics_util.py", line 444, in __init__
+    self.installation_id_v4 = _get_machine_id_v4()
+                              ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\OneDrive\Desktop\PS 15\.venv\Lib\site-packages\streamlit\runtime\metrics_util.py", line 416, in _get_machine_id_v4
+    with file_util.streamlit_write(filepath) as output:
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python311\Lib\contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "C:\Users\HP\OneDrive\Desktop\PS 15\.venv\Lib\site-packages\streamlit\file_util.py", line 113, in streamlit_write
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+  File "<frozen os>", line 225, in makedirs
+PermissionError: [WinError 5] Access is denied: 'C:\\Users\\HP\\.streamlit'
+2026-06-29 15:16:53.101 127.0.0.1:54051 - "GET /favicon.png HTTP/1.1" 200
+2026-06-29 15:17:06.046 127.0.0.1:61072 - "GET /static/js/Metric.BruI98GJ.js HTTP/1.1" 200
+2026-06-29 15:17:06.076 127.0.0.1:61072 - "GET /static/js/embed.B-c_4G7P.js HTTP/1.1" 200
+2026-06-29 15:17:06.366 127.0.0.1:50699 - "GET /static/js/src.BJmgRfOQ.js HTTP/1.1" 200
+2026-06-29 15:17:06.366 127.0.0.1:51410 - "GET /static/js/threshold.DgPyzOa1.js HTTP/1.1" 200
+2026-06-29 15:17:06.399 127.0.0.1:50699 - "GET /static/js/timer.CZbQQOaD.js HTTP/1.1" 200
+2026-06-29 15:17:06.404 127.0.0.1:51410 - "GET /static/js/formatNumber.1VL8Csnc.js HTTP/1.1" 200
+2026-06-29 15:17:06.424 127.0.0.1:50699 - "GET /static/js/sprintfjs.BfFpychH.js HTTP/1.1" 200
+2026-06-29 15:17:06.430 127.0.0.1:51410 - "GET /static/js/numbro.CldGEqmS.js HTTP/1.1" 200
+2026-06-29 15:17:06.727 127.0.0.1:50699 - "GET /static/js/lib.BAKrLDmv.js HTTP/1.1" 200
+2026-06-29 15:17:06.729 127.0.0.1:51410 - "GET /static/js/remark-emoji.v_eXGFRJ.js HTTP/1.1" 200
+2026-06-29 15:17:06.983 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+2026-06-29 15:17:07.346 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+2026-06-29 15:17:09.491 127.0.0.1:51410 - "GET /static/js/withFullScreenWrapper.Cayfkf4W.js HTTP/1.1" 200
+2026-06-29 15:17:09.584 127.0.0.1:61072 - "GET /static/js/resolveDefaultExport.CsNBWkh8.js HTTP/1.1" 200
+2026-06-29 15:17:09.630 127.0.0.1:50699 - "GET /static/js/PlotlyChart.DE72Bh5O.js HTTP/1.1" 200
+2026-06-29 15:17:10.319 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+2026-06-29 15:17:10.340 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+2026-06-29 15:17:10.370 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+2026-06-29 15:17:13.704 127.0.0.1:61072 - "GET /static/js/pandasStylerUtils.C4NWa-JG.js HTTP/1.1" 200
+2026-06-29 15:17:13.707 127.0.0.1:51410 - "GET /static/js/DataFrame.Dqn1eUs1.js HTTP/1.1" 200
+2026-06-29 15:17:13.711 127.0.0.1:49986 - "GET /static/js/_baseIndexOf.BLRTnWan.js HTTP/1.1" 200
+2026-06-29 15:17:13.714 127.0.0.1:55321 - "GET /static/css/DataFrame.DUkanX9_.css HTTP/1.1" 200
+2026-06-29 15:17:13.719 127.0.0.1:57210 - "GET /static/js/moment.CxUG5LjX.js HTTP/1.1" 200
+2026-06-29 15:17:13.746 127.0.0.1:49986 - "GET /static/js/createDownloadLinkElement.sTIOLR-H.js HTTP/1.1" 200
+2026-06-29 15:17:13.748 127.0.0.1:55321 - "GET /static/js/formatMoment.DuwA7md2.js HTTP/1.1" 200
+2026-06-29 15:17:13.766 127.0.0.1:49986 - "GET /static/js/reactJsonViewCompat.DeSSF5mf.js HTTP/1.1" 200
+2026-06-29 15:17:13.768 127.0.0.1:55321 - "GET /static/js/toConsumableArray.PDHxPGsP.js HTTP/1.1" 200
+2026-06-29 15:17:13.776 127.0.0.1:57210 - "GET /static/media/MaterialSymbols-Rounded.WDh_BksD.woff2 HTTP/1.1" 200
+2026-06-29 15:17:13.788 127.0.0.1:55321 - "GET /static/js/FileDownload.esm.Dvz4VOlO.js HTTP/1.1" 200
+2026-06-29 15:17:13.799 127.0.0.1:57210 - "GET /static/js/checkbox.UCpp4Z27.js HTTP/1.1" 200
+2026-06-29 15:17:13.805 127.0.0.1:61072 - "GET /static/js/dist.D8e_gvvD.js HTTP/1.1" 200
+2026-06-29 15:17:13.810 127.0.0.1:55321 - "GET /static/js/_arrayIncludesWith.MnaH2Ddz.js HTTP/1.1" 200
+2026-06-29 15:17:13.816 127.0.0.1:57210 - "GET /static/js/Json.u4FUnqt5.js HTTP/1.1" 200
+2026-06-29 15:17:14.209 127.0.0.1:50699 - "GET /static/media/SourceCodeVF-Upright.ttf.BjWn63N-.woff2 HTTP/1.1" 200
+Exception in callback _ProactorBasePipeTransport._call_connection_lost(None)
+handle: <Handle _ProactorBasePipeTransport._call_connection_lost(None)>
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python311\Lib\asyncio\events.py", line 84, in _run
+    self._context.run(self._callback, *self._args)
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python311\Lib\asyncio\proactor_events.py", line 165, in _call_connection_lost
+    self._sock.shutdown(socket.SHUT_RDWR)
+ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host
+2026-06-29 15:28:27.623 127.0.0.1:62586 - "GET /_stcore/host-config HTTP/1.1" 200
+2026-06-29 15:28:27.632 127.0.0.1:58555 - "GET /_stcore/health HTTP/1.1" 200
+2026-06-29 15:28:28.373 127.0.0.1:52816 - "WebSocket /_stcore/stream" [accepted]
+2026-06-29 15:28:28.374 connection open
+Exception in callback AppSession._on_scriptrunner_event.<locals>.<lambda>() at C:\Users\HP\OneDrive\Desktop\PS 15\.venv\Lib\site-packages\streamlit\runtime\app_session.py:587
+handle: <Handle AppSession._on_scriptrunner_event.<locals>.<lambda>() at C:\Users\HP\OneDrive\Desktop\PS 15\.venv\Lib\site-packages\streamlit\runtime\app_session.py:587>
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python311\Lib\asyncio\events.py", line 84, in _run
+    self._context.run(self._callback, *self._args)
+  File "C:\Users\HP\OneDrive\Desktop\PS 15\.venv\Lib\site-packages\streamlit\runtime\app_session.py", line 587, in <lambda>
+    lambda: self._handle_scriptrunner_event_on_event_loop(
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\OneDrive\Desktop\PS 15\.venv\Lib\site-packages\streamlit\runtime\app_session.py", line 682, in _handle_scriptrunner_event_on_event_loop
+    msg = self._create_new_session_message(
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\OneDrive\Desktop\PS 15\.venv\Lib\site-packages\streamlit\runtime\app_session.py", line 841, in _create_new_session_message
+    _populate_user_info_msg(imsg.user_info)
+  File "C:\Users\HP\OneDrive\Desktop\PS 15\.venv\Lib\site-packages\streamlit\runtime\app_session.py", line 1339, in _populate_user_info_msg
+    inst = Installation.instance()
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\OneDrive\Desktop\PS 15\.venv\Lib\site-packages\streamlit\runtime\metrics_util.py", line 435, in instance
+    cls._instance = Installation()
+                    ^^^^^^^^^^^^^^
+  File "C:\Users\HP\OneDrive\Desktop\PS 15\.venv\Lib\site-packages\streamlit\runtime\metrics_util.py", line 444, in __init__
+    self.installation_id_v4 = _get_machine_id_v4()
+                              ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\OneDrive\Desktop\PS 15\.venv\Lib\site-packages\streamlit\runtime\metrics_util.py", line 416, in _get_machine_id_v4
+    with file_util.streamlit_write(filepath) as output:
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python311\Lib\contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "C:\Users\HP\OneDrive\Desktop\PS 15\.venv\Lib\site-packages\streamlit\file_util.py", line 113, in streamlit_write
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+  File "<frozen os>", line 225, in makedirs
+PermissionError: [WinError 5] Access is denied: 'C:\\Users\\HP\\.streamlit'
+2026-06-29 15:28:30.395 127.0.0.1:58555 - "GET / HTTP/1.1" 304
+Exception in callback _ProactorBasePipeTransport._call_connection_lost(None)
+handle: <Handle _ProactorBasePipeTransport._call_connection_lost(None)>
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python311\Lib\asyncio\events.py", line 84, in _run
+    self._context.run(self._callback, *self._args)
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python311\Lib\asyncio\proactor_events.py", line 165, in _call_connection_lost
+    self._sock.shutdown(socket.SHUT_RDWR)
+ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host
+2026-06-29 15:28:30.552 127.0.0.1:58555 - "GET /_stcore/health HTTP/1.1" 200
+2026-06-29 15:28:30.554 127.0.0.1:62586 - "GET /_stcore/host-config HTTP/1.1" 200
+2026-06-29 15:28:30.937 127.0.0.1:55074 - "WebSocket /_stcore/stream" [accepted]
+2026-06-29 15:28:30.939 connection open
+Exception in callback AppSession._on_scriptrunner_event.<locals>.<lambda>() at C:\Users\HP\OneDrive\Desktop\PS 15\.venv\Lib\site-packages\streamlit\runtime\app_session.py:587
+handle: <Handle AppSession._on_scriptrunner_event.<locals>.<lambda>() at C:\Users\HP\OneDrive\Desktop\PS 15\.venv\Lib\site-packages\streamlit\runtime\app_session.py:587>
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python311\Lib\asyncio\events.py", line 84, in _run
+    self._context.run(self._callback, *self._args)
+  File "C:\Users\HP\OneDrive\Desktop\PS 15\.venv\Lib\site-packages\streamlit\runtime\app_session.py", line 587, in <lambda>
+    lambda: self._handle_scriptrunner_event_on_event_loop(
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\OneDrive\Desktop\PS 15\.venv\Lib\site-packages\streamlit\runtime\app_session.py", line 682, in _handle_scriptrunner_event_on_event_loop
+    msg = self._create_new_session_message(
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\OneDrive\Desktop\PS 15\.venv\Lib\site-packages\streamlit\runtime\app_session.py", line 841, in _create_new_session_message
+    _populate_user_info_msg(imsg.user_info)
+  File "C:\Users\HP\OneDrive\Desktop\PS 15\.venv\Lib\site-packages\streamlit\runtime\app_session.py", line 1339, in _populate_user_info_msg
+    inst = Installation.instance()
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\OneDrive\Desktop\PS 15\.venv\Lib\site-packages\streamlit\runtime\metrics_util.py", line 435, in instance
+    cls._instance = Installation()
+                    ^^^^^^^^^^^^^^
+  File "C:\Users\HP\OneDrive\Desktop\PS 15\.venv\Lib\site-packages\streamlit\runtime\metrics_util.py", line 444, in __init__
+    self.installation_id_v4 = _get_machine_id_v4()
+                              ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\OneDrive\Desktop\PS 15\.venv\Lib\site-packages\streamlit\runtime\metrics_util.py", line 416, in _get_machine_id_v4
+    with file_util.streamlit_write(filepath) as output:
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python311\Lib\contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "C:\Users\HP\OneDrive\Desktop\PS 15\.venv\Lib\site-packages\streamlit\file_util.py", line 113, in streamlit_write
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+  File "<frozen os>", line 225, in makedirs
+PermissionError: [WinError 5] Access is denied: 'C:\\Users\\HP\\.streamlit'
+2026-06-29 15:28:44.936 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+2026-06-29 15:28:45.307 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+2026-06-29 15:28:48.741 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+2026-06-29 15:28:48.785 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+2026-06-29 15:28:48.798 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+2026-06-29 15:32:58.554 127.0.0.1:57248 - "GET /_stcore/health HTTP/1.1" 200
+2026-06-29 15:32:58.556 127.0.0.1:62044 - "GET /_stcore/host-config HTTP/1.1" 200
+2026-06-29 15:32:59.610 127.0.0.1:61037 - "WebSocket /_stcore/stream" [accepted]
+2026-06-29 15:32:59.611 connection open
+Exception in callback AppSession._on_scriptrunner_event.<locals>.<lambda>() at C:\Users\HP\OneDrive\Desktop\PS 15\.venv\Lib\site-packages\streamlit\runtime\app_session.py:587
+handle: <Handle AppSession._on_scriptrunner_event.<locals>.<lambda>() at C:\Users\HP\OneDrive\Desktop\PS 15\.venv\Lib\site-packages\streamlit\runtime\app_session.py:587>
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python311\Lib\asyncio\events.py", line 84, in _run
+    self._context.run(self._callback, *self._args)
+  File "C:\Users\HP\OneDrive\Desktop\PS 15\.venv\Lib\site-packages\streamlit\runtime\app_session.py", line 587, in <lambda>
+    lambda: self._handle_scriptrunner_event_on_event_loop(
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\OneDrive\Desktop\PS 15\.venv\Lib\site-packages\streamlit\runtime\app_session.py", line 682, in _handle_scriptrunner_event_on_event_loop
+    msg = self._create_new_session_message(
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\OneDrive\Desktop\PS 15\.venv\Lib\site-packages\streamlit\runtime\app_session.py", line 841, in _create_new_session_message
+    _populate_user_info_msg(imsg.user_info)
+  File "C:\Users\HP\OneDrive\Desktop\PS 15\.venv\Lib\site-packages\streamlit\runtime\app_session.py", line 1339, in _populate_user_info_msg
+    inst = Installation.instance()
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\OneDrive\Desktop\PS 15\.venv\Lib\site-packages\streamlit\runtime\metrics_util.py", line 435, in instance
+    cls._instance = Installation()
+                    ^^^^^^^^^^^^^^
+  File "C:\Users\HP\OneDrive\Desktop\PS 15\.venv\Lib\site-packages\streamlit\runtime\metrics_util.py", line 444, in __init__
+    self.installation_id_v4 = _get_machine_id_v4()
+                              ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\OneDrive\Desktop\PS 15\.venv\Lib\site-packages\streamlit\runtime\metrics_util.py", line 416, in _get_machine_id_v4
+    with file_util.streamlit_write(filepath) as output:
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python311\Lib\contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "C:\Users\HP\OneDrive\Desktop\PS 15\.venv\Lib\site-packages\streamlit\file_util.py", line 113, in streamlit_write
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+  File "<frozen os>", line 225, in makedirs
+PermissionError: [WinError 5] Access is denied: 'C:\\Users\\HP\\.streamlit'
+2026-06-29 15:33:02.771 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+2026-06-29 15:33:02.887 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+2026-06-29 15:33:05.677 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+2026-06-29 15:33:05.701 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+2026-06-29 15:33:05.706 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+2026-06-29 15:36:18.300 10.162.161.112:53478 - "GET / HTTP/1.1" 200
+2026-06-29 15:36:18.431 10.162.161.112:53478 - "GET /static/media/SourceSansVF-Upright.ttf.BsWL4Kly.woff2 HTTP/1.1" 200
+2026-06-29 15:36:18.439 10.162.161.112:56899 - "GET /static/js/index.dkY5s53S.js HTTP/1.1" 200
+2026-06-29 15:36:18.454 10.162.161.112:54540 - "GET /static/css/index.M0-f_CLq.css HTTP/1.1" 200
+2026-06-29 15:36:18.995 10.162.161.112:56899 - "GET /_stcore/health HTTP/1.1" 200
+2026-06-29 15:36:19.004 10.162.161.112:53478 - "GET /_stcore/host-config HTTP/1.1" 200
+2026-06-29 15:36:19.058 10.162.161.112:54540 - "GET /favicon.png HTTP/1.1" 200
+2026-06-29 15:36:19.161 10.162.161.112:49737 - "WebSocket /_stcore/stream" [accepted]
+2026-06-29 15:36:19.162 connection open
+Exception in callback AppSession._on_scriptrunner_event.<locals>.<lambda>() at C:\Users\HP\OneDrive\Desktop\PS 15\.venv\Lib\site-packages\streamlit\runtime\app_session.py:587
+handle: <Handle AppSession._on_scriptrunner_event.<locals>.<lambda>() at C:\Users\HP\OneDrive\Desktop\PS 15\.venv\Lib\site-packages\streamlit\runtime\app_session.py:587>
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python311\Lib\asyncio\events.py", line 84, in _run
+    self._context.run(self._callback, *self._args)
+  File "C:\Users\HP\OneDrive\Desktop\PS 15\.venv\Lib\site-packages\streamlit\runtime\app_session.py", line 587, in <lambda>
+    lambda: self._handle_scriptrunner_event_on_event_loop(
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\OneDrive\Desktop\PS 15\.venv\Lib\site-packages\streamlit\runtime\app_session.py", line 682, in _handle_scriptrunner_event_on_event_loop
+    msg = self._create_new_session_message(
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\OneDrive\Desktop\PS 15\.venv\Lib\site-packages\streamlit\runtime\app_session.py", line 841, in _create_new_session_message
+    _populate_user_info_msg(imsg.user_info)
+  File "C:\Users\HP\OneDrive\Desktop\PS 15\.venv\Lib\site-packages\streamlit\runtime\app_session.py", line 1339, in _populate_user_info_msg
+    inst = Installation.instance()
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\OneDrive\Desktop\PS 15\.venv\Lib\site-packages\streamlit\runtime\metrics_util.py", line 435, in instance
+    cls._instance = Installation()
+                    ^^^^^^^^^^^^^^
+  File "C:\Users\HP\OneDrive\Desktop\PS 15\.venv\Lib\site-packages\streamlit\runtime\metrics_util.py", line 444, in __init__
+    self.installation_id_v4 = _get_machine_id_v4()
+                              ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\OneDrive\Desktop\PS 15\.venv\Lib\site-packages\streamlit\runtime\metrics_util.py", line 416, in _get_machine_id_v4
+    with file_util.streamlit_write(filepath) as output:
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python311\Lib\contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "C:\Users\HP\OneDrive\Desktop\PS 15\.venv\Lib\site-packages\streamlit\file_util.py", line 113, in streamlit_write
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+  File "<frozen os>", line 225, in makedirs
+PermissionError: [WinError 5] Access is denied: 'C:\\Users\\HP\\.streamlit'
+2026-06-29 15:36:26.368 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+2026-06-29 15:36:26.561 10.162.161.112:62776 - "GET /static/js/embed.B-c_4G7P.js HTTP/1.1" 200
+2026-06-29 15:36:26.563 10.162.161.112:55943 - "GET /static/js/Metric.BruI98GJ.js HTTP/1.1" 200
+2026-06-29 15:36:26.566 10.162.161.112:60363 - "GET /static/js/threshold.DgPyzOa1.js HTTP/1.1" 200
+2026-06-29 15:36:26.570 10.162.161.112:53834 - "GET /static/js/src.BJmgRfOQ.js HTTP/1.1" 200
+2026-06-29 15:36:26.574 10.162.161.112:57575 - "GET /static/js/timer.CZbQQOaD.js HTTP/1.1" 200
+2026-06-29 15:36:26.585 10.162.161.112:50417 - "GET /static/js/formatNumber.1VL8Csnc.js HTTP/1.1" 200
+2026-06-29 15:36:26.617 10.162.161.112:60363 - "GET /static/js/numbro.CldGEqmS.js HTTP/1.1" 200
+2026-06-29 15:36:26.624 10.162.161.112:55943 - "GET /static/js/sprintfjs.BfFpychH.js HTTP/1.1" 200
+2026-06-29 15:36:26.710 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+2026-06-29 15:36:29.052 10.162.161.112:55943 - "GET /static/js/withFullScreenWrapper.Cayfkf4W.js HTTP/1.1" 200
+2026-06-29 15:36:29.185 10.162.161.112:62776 - "GET /static/js/remark-emoji.v_eXGFRJ.js HTTP/1.1" 200
+2026-06-29 15:36:29.227 10.162.161.112:53834 - "GET /static/js/lib.BAKrLDmv.js HTTP/1.1" 200
+2026-06-29 15:36:29.232 10.162.161.112:57575 - "GET /static/js/resolveDefaultExport.CsNBWkh8.js HTTP/1.1" 200
+2026-06-29 15:36:29.237 10.162.161.112:60363 - "GET /static/js/PlotlyChart.DE72Bh5O.js HTTP/1.1" 200
+2026-06-29 15:36:29.903 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+2026-06-29 15:36:29.932 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+2026-06-29 15:36:29.941 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+2026-06-29 15:36:35.241 10.162.161.112:56406 - "GET /static/css/DataFrame.DUkanX9_.css HTTP/1.1" 200
+2026-06-29 15:36:35.245 10.162.161.112:50461 - "GET /static/js/DataFrame.Dqn1eUs1.js HTTP/1.1" 200
+2026-06-29 15:36:35.248 10.162.161.112:61449 - "GET /static/js/pandasStylerUtils.C4NWa-JG.js HTTP/1.1" 200
+2026-06-29 15:36:35.252 10.162.161.112:55737 - "GET /static/js/_baseIndexOf.BLRTnWan.js HTTP/1.1" 200
+2026-06-29 15:36:35.256 10.162.161.112:63295 - "GET /static/js/moment.CxUG5LjX.js HTTP/1.1" 200
+2026-06-29 15:36:35.259 10.162.161.112:55106 - "GET /static/js/createDownloadLinkElement.sTIOLR-H.js HTTP/1.1" 200
+2026-06-29 15:36:35.386 10.162.161.112:56406 - "GET /static/js/formatMoment.DuwA7md2.js HTTP/1.1" 200
+2026-06-29 15:36:35.593 10.162.161.112:55737 - "GET /static/js/toConsumableArray.PDHxPGsP.js HTTP/1.1" 200
+2026-06-29 15:36:35.596 10.162.161.112:55106 - "GET /static/js/reactJsonViewCompat.DeSSF5mf.js HTTP/1.1" 200
+2026-06-29 15:36:35.648 10.162.161.112:56406 - "GET /static/js/FileDownload.esm.Dvz4VOlO.js HTTP/1.1" 200
+2026-06-29 15:36:35.789 10.162.161.112:63295 - "GET /static/js/checkbox.UCpp4Z27.js HTTP/1.1" 200
+2026-06-29 15:36:35.807 10.162.161.112:55737 - "GET /static/js/dist.D8e_gvvD.js HTTP/1.1" 200
+2026-06-29 15:36:35.853 10.162.161.112:56406 - "GET /static/js/_arrayIncludesWith.MnaH2Ddz.js HTTP/1.1" 200
+2026-06-29 15:36:36.315 10.162.161.112:56406 - "GET /static/js/Json.u4FUnqt5.js HTTP/1.1" 200
+2026-06-29 15:36:36.358 10.162.161.112:56406 - "GET /static/media/MaterialSymbols-Rounded.WDh_BksD.woff2 HTTP/1.1" 200
+2026-06-29 15:36:36.495 10.162.161.112:56406 - "GET /static/media/SourceCodeVF-Upright.ttf.BjWn63N-.woff2 HTTP/1.1" 200
