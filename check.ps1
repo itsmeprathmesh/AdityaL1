@@ -7,36 +7,78 @@ $ErrorActionPreference = "Stop"
 Set-Location $PSScriptRoot
 $env:PYTHONDONTWRITEBYTECODE = "1"
 
+function Assert-LastCommandSucceeded {
+    param([string]$Step)
+
+    if ($LASTEXITCODE -ne 0) {
+        throw "$Step failed with exit code $LASTEXITCODE."
+    }
+}
+
+function New-ProjectVenv {
+    if (Get-Command py -ErrorAction SilentlyContinue) {
+        & py -3.11 --version *> $null
+        if ($LASTEXITCODE -eq 0) {
+            & py -3.11 -m venv .venv
+            if (Test-Path ".\.venv\Scripts\python.exe") {
+                return
+            }
+        }
+
+        & py -3 --version *> $null
+        if ($LASTEXITCODE -eq 0) {
+            & py -3 -m venv .venv
+            if (Test-Path ".\.venv\Scripts\python.exe") {
+                return
+            }
+        }
+    }
+
+    if (Get-Command python -ErrorAction SilentlyContinue) {
+        & python -m venv .venv
+        if (Test-Path ".\.venv\Scripts\python.exe") {
+            return
+        }
+    }
+
+    throw "Python 3.10 or newer is required to create .venv."
+}
+
 if (-not (Test-Path ".\.venv\Scripts\python.exe")) {
-    py -3.11 -m venv .venv
+    New-ProjectVenv
 }
 
 $python = Join-Path $PSScriptRoot ".venv\Scripts\python.exe"
 
-& $python -m pip install -e .
+& $python -c "import setuptools" *> $null
+if ($LASTEXITCODE -ne 0) {
+    & $python -m pip install setuptools
+    Assert-LastCommandSucceeded "Installing build backend"
+}
 
-& $python -B -c @"
-from pathlib import Path
+& $python -m pip install --no-build-isolation -e .
+Assert-LastCommandSucceeded "Installing project"
 
-files = [
-    "app/streamlit_app.py",
-    "src/suryawatch_ai/config.py",
-    "src/suryawatch_ai/extract.py",
-    "src/suryawatch_ai/features.py",
-    "src/suryawatch_ai/inventory.py",
-    "src/suryawatch_ai/pipeline.py",
-    "src/suryawatch_ai/readers.py",
-    "src/suryawatch_ai/train_model.py",
-]
+$pythonFiles = @(
+    "app\streamlit_app.py",
+    "src\suryawatch_ai\config.py",
+    "src\suryawatch_ai\extract.py",
+    "src\suryawatch_ai\features.py",
+    "src\suryawatch_ai\inventory.py",
+    "src\suryawatch_ai\pipeline.py",
+    "src\suryawatch_ai\readers.py",
+    "src\suryawatch_ai\train_model.py"
+)
 
-for file_name in files:
-    source = Path(file_name).read_text(encoding="utf-8")
-    compile(source, file_name, "exec")
-
-print("Python syntax OK")
-"@
+& $python -B -m py_compile @pythonFiles
+Assert-LastCommandSucceeded "Checking Python syntax"
+Write-Host "Python syntax OK"
 
 & $python -m suryawatch_ai.pipeline
+Assert-LastCommandSucceeded "Running pipeline"
+
+$env:HOME = $PSScriptRoot
+$env:USERPROFILE = $PSScriptRoot
 
 $process = Start-Process -FilePath $python `
     -ArgumentList @(

@@ -10,3 +10,8 @@ data/extracted/
 outputs/*.csv
 outputs/*.txt
 outputs/*.json
+frontend/.chrome-profile/
+frontend/.edge-profile/
+frontend/.next/
+frontend/node_modules/
+frontend/tsconfig.tsbuildinfo

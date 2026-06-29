@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import inspect
 import sys
 from pathlib import Path
 
@@ -53,6 +54,12 @@ def status_label(path: Path) -> str:
     return "Available" if path.exists() and path.stat().st_size > 0 else "Missing"
 
 
+def stretch_width_kwargs(func) -> dict[str, object]:
+    if "width" in inspect.signature(func).parameters:
+        return {"width": "stretch"}
+    return {"use_container_width": True}
+
+
 solexs = load_csv(SOLEXS_TIMESERIES_PATH)
 hel1os = load_csv(HEL1OS_TIMESERIES_PATH)
 combined = load_csv(COMBINED_TIMESERIES_PATH)
@@ -84,9 +91,15 @@ else:
 
 left, right = st.columns(2)
 with left:
-    st.plotly_chart(line_chart(solexs, "timestamp", "solexs_signal", "SoLEXS soft X-ray signal", "#1f77b4"), use_container_width=True)
+    st.plotly_chart(
+        line_chart(solexs, "timestamp", "solexs_signal", "SoLEXS soft X-ray signal", "#1f77b4"),
+        **stretch_width_kwargs(st.plotly_chart),
+    )
 with right:
-    st.plotly_chart(line_chart(hel1os, "timestamp", "hel1os_signal", "HEL1OS hard X-ray signal", "#d62728"), use_container_width=True)
+    st.plotly_chart(
+        line_chart(hel1os, "timestamp", "hel1os_signal", "HEL1OS hard X-ray signal", "#d62728"),
+        **stretch_width_kwargs(st.plotly_chart),
+    )
 
 if not combined.empty:
     fig = go.Figure()
@@ -108,7 +121,7 @@ if not combined.empty:
         yaxis=dict(range=[0, 1]),
         template="plotly_white",
     )
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, **stretch_width_kwargs(st.plotly_chart))
 
     table_cols = [
         "timestamp",
@@ -120,13 +133,17 @@ if not combined.empty:
         "flare_probability",
         "risk_level",
     ]
-    st.dataframe(combined[[c for c in table_cols if c in combined]].tail(200), use_container_width=True, height=280)
+    st.dataframe(
+        combined[[c for c in table_cols if c in combined]].tail(200),
+        height=280,
+        **stretch_width_kwargs(st.dataframe),
+    )
 
 st.subheader("Flare catalog")
 if catalog.empty:
     st.info("No medium or high risk intervals were detected in the current outputs.")
 else:
-    st.dataframe(catalog, use_container_width=True, height=220)
+    st.dataframe(catalog, height=220, **stretch_width_kwargs(st.dataframe))
 
 st.subheader("Explanation")
 if combined.empty:

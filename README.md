@@ -48,21 +48,24 @@ cd "C:\Users\HP\OneDrive\Desktop\PS 15"
 .\run.bat
 ```
 
-This creates `.venv` if needed, installs the project, runs the data pipeline, and opens the Streamlit dashboard at `http://localhost:8501`.
+This creates `.venv` if needed, installs the Python project, stages the known Aditya-L1 ZIP files into `data/raw_zips`, runs the data pipeline, and starts the legacy Streamlit UI at `http://localhost:8501`. If port `8501` is already busy, the launcher automatically uses the next available localhost port and prints the exact URL.
 
 Useful options:
 
 ```powershell
 .\run.ps1 -SkipPipeline
-.\run.ps1 -Port 8502
+.\run.ps1 -SkipDataStage
+.\run.ps1 -StreamlitPort 8502
+.\run.ps1 -MissionControl
+.\run.ps1 -MissionControl -Port 3001
 .\check.ps1
 ```
 
-`check.ps1` performs a syntax check without writing Python bytecode, runs the pipeline, starts Streamlit on a test port, verifies HTTP 200, and then stops the test server.
+`.\run.ps1 -MissionControl` starts the newer React/Next.js Mission Control dashboard at `http://127.0.0.1:3000`. `check.ps1` performs a syntax check without writing Python bytecode, runs the pipeline, starts Streamlit on a test port, verifies HTTP 200, and then stops the test server.
 
 ## Deployment
 
-For Streamlit Community Cloud, use `app/streamlit_app.py` as the app entry file. The included `.streamlit/config.toml` disables usage stats and runs headless.
+For Streamlit Community Cloud, use `app/streamlit_app.py` as the legacy app entry file. The included `.streamlit/config.toml` disables usage stats and runs headless.
 
 For platforms that support a `Procfile` such as Render, Railway, or Heroku-style deploys, the included `Procfile` starts Streamlit with the platform `PORT` environment variable.
 
@@ -93,11 +96,10 @@ python -m pip install -e .
 If the ZIPs need to be staged again:
 
 ```powershell
-Copy-Item -LiteralPath "D:\Isro Data\SoleXs\AL1_SLX_L1_20260118_v1.0.zip" -Destination "data\raw_zips\solexs\" -Force
-Copy-Item -LiteralPath "D:\Isro Data\Helosx\HLS_20260118_000008_43176sec_lev1_V111.zip" -Destination "data\raw_zips\hel1os\" -Force
-Copy-Item -LiteralPath "D:\Isro Data\Helosx\HLS_20260118_120000_43193sec_lev1_V111.zip" -Destination "data\raw_zips\hel1os\" -Force
-Copy-Item -LiteralPath "D:\Isro Data\Helosx\HLS_20260119_000008_43190sec_lev1_V111.zip" -Destination "data\raw_zips\hel1os\" -Force
+.\run.ps1 -SkipPipeline
 ```
+
+The launcher copies the known SoLEXS files from `C:\Users\anony\OneDrive\Documents\Isro Data\SoleXs` and HEL1OS files from `G:\Isro Data\Helosx` when those files are available.
 
 ## Run the Pipeline
 
@@ -161,7 +163,7 @@ If the CSV outputs are already current and you only want to restart the dashboar
 .\run.ps1 -SkipPipeline
 ```
 
-The dashboard shows data source status, SoLEXS and HEL1OS graphs, combined flare probability, risk level, lead time, flare catalog, parser warnings, and an explanation panel.
+The default dashboard is the legacy Streamlit UI. To open the newer React/Next.js Mission Control interface with the animated hero, 3D-style Sun visualization, prediction panel, alerts, Earth impact view, mission timeline, charts, source status, flare catalog, parser warnings, and live telemetry loaded from the generated `outputs` files, run `.\run.ps1 -MissionControl`.
 
 ## Current Scientific Limits
 
