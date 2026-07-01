@@ -128,7 +128,7 @@ git status --short
 
 ## Deploy on Vercel
 
-Use the `frontend` directory as the Vercel project root.
+Recommended: use the `frontend` directory as the Vercel project root.
 
 Build settings:
 
@@ -138,6 +138,8 @@ Root Directory: frontend
 Build Command: npm run build
 Output Directory: .next
 ```
+
+If Vercel is already connected with the repository root as the root directory, keep the included root `package.json` and `vercel.json`. They delegate Vercel install/build to `frontend` so Vercel can still detect the Next.js dependency and produce `frontend/.next`.
 
 Commit `frontend/public/data/*.json` before deployment. Vercel will serve those files at `/data/*.json`.
 
