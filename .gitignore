@@ -19,5 +19,6 @@ __pycache__/
 *.pyc
 frontend/node_modules/
 frontend/.next/
+.next/
 frontend/.chrome-profile/
 frontend/tsconfig.tsbuildinfo
