@@ -14,6 +14,8 @@
   "number_of_hel1os_files": 3,
   "full_feature_rows_local": 208800,
   "full_catalog_rows_local": 208800,
+  "solexs_timeseries_rows": 772523,
+  "hel1os_timeseries_rows": 750085,
   "public_feature_rows": 6000,
   "processing_status": "processed outputs available",
   "note_about_raw_data": "Raw Aditya-L1 Level-1 files are processed locally and excluded from GitHub/Vercel. The live dashboard uses optimized processed JSON outputs generated from the local pipeline."

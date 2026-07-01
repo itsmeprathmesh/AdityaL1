@@ -30,6 +30,13 @@ def _read_csv(path: Path) -> pd.DataFrame:
     return pd.read_csv(path)
 
 
+def _row_count(path: Path) -> int:
+    try:
+        return len(pd.read_csv(path))
+    except Exception:
+        return 0
+
+
 def _normalize_records(df: pd.DataFrame) -> list[dict[str, Any]]:
     if df.empty:
         return []
@@ -105,6 +112,8 @@ def build_metadata(
         "number_of_hel1os_files": len(list(raw_hel1os_zip_dir.glob("*.zip"))) if raw_hel1os_zip_dir.exists() else 0,
         "full_feature_rows_local": full_feature_rows,
         "full_catalog_rows_local": full_catalog_rows,
+        "solexs_timeseries_rows": _row_count(raw_solexs_zip_dir.parents[1].parents[0] / "outputs" / "solexs_timeseries.csv"),
+        "hel1os_timeseries_rows": _row_count(raw_hel1os_zip_dir.parents[1].parents[0] / "outputs" / "hel1os_timeseries.csv"),
         "public_feature_rows": len(feature_records),
         "processing_status": "processed outputs available" if feature_records else "waiting for local processed outputs",
         "note_about_raw_data": RAW_DATA_NOTE,

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { parseCsv } from "./csv";
-import { buildTelemetryPayload, riskToneForLevel } from "./telemetry";
+import { buildTelemetryPayload, buildTelemetryPayloadFromPublicData, riskToneForLevel } from "./telemetry";
 
 describe("parseCsv", () => {
   it("parses quoted comma values", () => {
@@ -81,5 +81,43 @@ describe("riskToneForLevel", () => {
     expect(riskToneForLevel("Medium")).toBe("yellow");
     expect(riskToneForLevel("High")).toBe("red");
     expect(riskToneForLevel("Standby")).toBe("cyan");
+  });
+});
+
+describe("buildTelemetryPayloadFromPublicData", () => {
+  it("uses public feature, catalog, and metadata rows for the deployed dashboard", () => {
+    const payload = buildTelemetryPayloadFromPublicData(
+      [
+        {
+          timestamp: "2026-06-03T23:59:00",
+          solexs_signal: 42,
+          hel1os_signal: 7,
+          combined_risk_score: 0.45
+        }
+      ],
+      [
+        {
+          timestamp: "2026-06-03T23:59:00",
+          flare_probability: 0.45,
+          risk_level: "Medium",
+          predicted_class: "C-Class Watch",
+          lead_time: "30-60 minutes",
+          lead_time_minutes: 30
+        }
+      ],
+      {
+        project_name: "SuryaWatch AI",
+        problem_statement: "PS15",
+        note_about_raw_data: "Raw data processed locally; live dashboard uses optimized processed outputs."
+      },
+      new Date("2026-07-01T00:00:00Z")
+    );
+
+    expect(payload.metadata.project_name).toBe("SuryaWatch AI");
+    expect(payload.latest.timestamp).toBe("2026-06-03T23:59:00");
+    expect(payload.latest.riskLevel).toBe("Medium");
+    expect(payload.latest.flareClass).toBe("C-Class Watch");
+    expect(payload.latest.leadTimeMinutes).toBe(30);
+    expect(payload.parserWarnings).toContain("Raw data processed locally");
   });
 });

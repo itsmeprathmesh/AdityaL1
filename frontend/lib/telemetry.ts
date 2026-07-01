@@ -21,6 +21,11 @@ export type PublicMetadata = {
   date_range?: { start?: string | null; end?: string | null };
   number_of_solexs_files?: number;
   number_of_hel1os_files?: number;
+  solexs_timeseries_rows?: number;
+  hel1os_timeseries_rows?: number;
+  full_feature_rows_local?: number;
+  full_catalog_rows_local?: number;
+  public_feature_rows?: number;
   processing_status?: string;
   note_about_raw_data?: string;
 };
