@@ -19,6 +19,9 @@ function formatNumber(value: number | null) {
 export function DashboardGrid({ telemetry }: DashboardGridProps) {
   const latest = telemetry.latest;
   const riskTone = riskToneForLevel(latest.riskLevel);
+  const metadata = telemetry.metadata;
+  const rawDataNote =
+    metadata.note_about_raw_data ?? "Raw data processed locally; live dashboard uses optimized processed outputs.";
 
   return (
     <section id="dashboard" className="relative z-10 mx-auto max-w-[1500px] px-4 py-12 sm:px-6 lg:px-8">
@@ -26,7 +29,8 @@ export function DashboardGrid({ telemetry }: DashboardGridProps) {
         <div>
           <h2 className="font-display text-3xl font-black uppercase text-isro-white sm:text-4xl">Mission Control Dashboard</h2>
           <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-400">
-            Live science-product view generated from Aditya-L1 X-ray outputs and the SuryaWatch AI rule/model pipeline.
+            {metadata.project_name ?? "SuryaWatch AI"} · {metadata.problem_statement ?? "PS15"} ·{" "}
+            {metadata.data_source ?? "Aditya-L1 SoLEXS L1 + HEL1OS L1"}
           </p>
         </div>
         <div className="rounded border border-isro-cyan/20 bg-isro-cyan/10 px-4 py-2 font-mono text-xs text-isro-cyan">
@@ -44,7 +48,10 @@ export function DashboardGrid({ telemetry }: DashboardGridProps) {
         <MetricCard label="Active Region" value={latest.activeRegion} detail="Displayed only from available pipeline context; no synthetic active region label is invented." icon={MapPin} tone="yellow" />
         <MetricCard label="Time to Event" value={latest.leadTimeMinutes === null ? "N/A" : `${latest.leadTimeMinutes} min`} detail="Lead-time estimate emitted by the existing forecast product." icon={Clock3} tone="green" />
       </div>
+
+      <div className="mt-4 rounded border border-white/10 bg-white/[0.04] p-4 text-sm leading-6 text-slate-300">
+        {rawDataNote}
+      </div>
     </section>
   );
 }
-

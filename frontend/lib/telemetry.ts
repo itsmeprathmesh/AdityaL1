@@ -13,9 +13,22 @@ export type ChartPoint = {
   riskLevel: string;
 };
 
+export type PublicMetadata = {
+  project_name?: string;
+  problem_statement?: string;
+  data_source?: string;
+  instruments_used?: string[];
+  date_range?: { start?: string | null; end?: string | null };
+  number_of_solexs_files?: number;
+  number_of_hel1os_files?: number;
+  processing_status?: string;
+  note_about_raw_data?: string;
+};
+
 export type TelemetryPayload = {
   generatedAt: string;
   hasScienceData: boolean;
+  metadata: PublicMetadata;
   latest: {
     timestamp: string;
     flareClass: string;
@@ -54,6 +67,24 @@ type TelemetryInput = {
   inventoryText: string;
 };
 
+export type PublicFeatureRow = {
+  timestamp?: string;
+  solexs_signal?: number | string | null;
+  hel1os_signal?: number | string | null;
+  flare_probability?: number | string | null;
+  combined_risk_score?: number | string | null;
+};
+
+export type PublicCatalogRow = {
+  timestamp?: string;
+  flare_probability?: number | string | null;
+  risk_level?: string;
+  predicted_class?: string;
+  lead_time?: string;
+  lead_time_minutes?: number | string | null;
+  reason?: string;
+};
+
 function sampleEvenly<T>(rows: T[], maxRows = MAX_CHART_POINTS): T[] {
   if (rows.length <= maxRows) {
     return rows;
@@ -81,6 +112,16 @@ function toNumber(value: string | undefined): number | null {
 
   const parsed = Number(value);
   return Number.isFinite(parsed) ? parsed : null;
+}
+
+function toFlexibleNumber(value: string | number | null | undefined): number | null {
+  if (typeof value === "number") {
+    return Number.isFinite(value) ? value : null;
+  }
+  if (value === null || value === undefined) {
+    return null;
+  }
+  return toNumber(String(value));
 }
 
 function probabilityToClass(probability: number): string {
@@ -196,6 +237,7 @@ export function buildTelemetryPayload(input: TelemetryInput, generatedAt = new D
   return {
     generatedAt: generatedAt.toISOString(),
     hasScienceData,
+    metadata: {},
     latest: {
       timestamp: latestPoint?.timestamp ?? "Awaiting mission data",
       flareClass: probabilityToClass(probability),
@@ -221,5 +263,67 @@ export function buildTelemetryPayload(input: TelemetryInput, generatedAt = new D
     catalog,
     parserWarnings: truncateText(input.parserWarnings),
     inventoryText: truncateText(input.inventoryText)
+  };
+}
+
+export function buildTelemetryPayloadFromPublicData(
+  features: PublicFeatureRow[],
+  catalog: PublicCatalogRow[],
+  metadata: PublicMetadata,
+  generatedAt = new Date()
+): TelemetryPayload {
+  const catalogByTimestamp = new Map(catalog.filter((row) => row.timestamp).map((row) => [row.timestamp, row]));
+  const combined = features
+    .map<ChartPoint>((row) => {
+      const matched = row.timestamp ? catalogByTimestamp.get(row.timestamp) : undefined;
+      return {
+        timestamp: row.timestamp ?? "",
+        solexsSignal: toFlexibleNumber(row.solexs_signal),
+        hel1osSignal: toFlexibleNumber(row.hel1os_signal),
+        flareProbability: toFlexibleNumber(row.flare_probability) ?? toFlexibleNumber(row.combined_risk_score),
+        riskLevel: matched?.risk_level ?? "Unknown"
+      };
+    })
+    .filter((row) => row.timestamp);
+
+  const latestPoint = combined.at(-1);
+  const latestCatalog = [...catalog].reverse().find((row) => row.timestamp === latestPoint?.timestamp) ?? catalog.at(-1);
+  const hasScienceData = Boolean(latestPoint);
+  const probability = latestPoint?.flareProbability ?? toFlexibleNumber(latestCatalog?.flare_probability) ?? 0;
+  const riskLevel = latestCatalog?.risk_level ?? latestPoint?.riskLevel ?? "Standby";
+  const softFlux = latestPoint?.solexsSignal ?? null;
+  const hardFlux = latestPoint?.hel1osSignal ?? null;
+  const leadTime = toFlexibleNumber(latestCatalog?.lead_time_minutes);
+  const sampledCombined = sampleEvenly(combined);
+
+  return {
+    generatedAt: generatedAt.toISOString(),
+    hasScienceData,
+    metadata,
+    latest: {
+      timestamp: latestPoint?.timestamp ?? "Awaiting mission data",
+      flareClass: latestCatalog?.predicted_class ?? probabilityToClass(probability),
+      flareProbability: probability,
+      confidence: Math.round(probability * 100),
+      riskLevel,
+      leadTimeMinutes: leadTime,
+      activeRegion: hasScienceData ? "Auto-detected X-ray source" : "Awaiting FITS/CDF mapping",
+      energyLevel: energyLabel(softFlux, hardFlux),
+      softFlux,
+      hardFlux
+    },
+    charts: {
+      combined: sampledCombined,
+      softFlux: sampledCombined.map((point) => ({ timestamp: point.timestamp, value: point.solexsSignal })),
+      hardFlux: sampledCombined.map((point) => ({ timestamp: point.timestamp, value: point.hel1osSignal })),
+      confidence: sampledCombined.map((point) => ({
+        timestamp: point.timestamp,
+        value: point.flareProbability === null ? null : Math.round(point.flareProbability * 100)
+      }))
+    },
+    alerts: [alertForRisk(riskLevel, probability)],
+    catalog: catalog.map((row) => Object.fromEntries(Object.entries(row).map(([key, value]) => [key, String(value ?? "")]))),
+    parserWarnings: metadata.note_about_raw_data ?? "",
+    inventoryText: metadata.processing_status ?? ""
   };
 }

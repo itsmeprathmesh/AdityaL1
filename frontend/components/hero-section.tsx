@@ -36,10 +36,10 @@ export function HeroSection({ telemetry }: HeroSectionProps) {
       <div className="grid min-h-[78vh] items-center gap-10 lg:grid-cols-[1.02fr_0.98fr]">
         <motion.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }}>
           <h1 className="max-w-4xl font-display text-5xl font-black uppercase leading-[0.95] tracking-normal text-isro-white sm:text-7xl lg:text-8xl">
-            AI Powered Solar Flare Forecasting
+            SuryaWatch AI
           </h1>
           <p className="mt-6 max-w-2xl text-base leading-8 text-slate-300 sm:text-lg">
-            SuryaWatch AI fuses Aditya-L1 soft and hard X-ray observations into a live nowcasting console for flare risk, confidence, mission alerts, and space-weather impact assessment.
+            PS15 nowcasting and forecasting of solar flares using Aditya-L1 SoLEXS Level-1 soft X-ray data and HEL1OS Level-1 hard X-ray data.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <a href="#dashboard" className="group inline-flex items-center justify-center rounded border border-isro-orange/60 bg-isro-orange px-5 py-3 text-sm font-bold uppercase tracking-[0.16em] text-space-black shadow-glowOrange transition hover:-translate-y-0.5">

@@ -1,0 +1,20 @@
+{
+  "project_name": "SuryaWatch AI",
+  "problem_statement": "PS15",
+  "data_source": "Aditya-L1 Level-1 data from ISRO PRADAN",
+  "instruments_used": [
+    "SoLEXS Level-1",
+    "HEL1OS Level-1"
+  ],
+  "date_range": {
+    "start": "2026-01-10T00:00:00",
+    "end": "2026-06-03T23:59:00"
+  },
+  "number_of_solexs_files": 10,
+  "number_of_hel1os_files": 3,
+  "full_feature_rows_local": 208800,
+  "full_catalog_rows_local": 208800,
+  "public_feature_rows": 6000,
+  "processing_status": "processed outputs available",
+  "note_about_raw_data": "Raw Aditya-L1 Level-1 files are processed locally and excluded from GitHub/Vercel. The live dashboard uses optimized processed JSON outputs generated from the local pipeline."
+}

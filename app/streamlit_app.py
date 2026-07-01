@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import inspect
+import json
 import sys
 from pathlib import Path
 
@@ -14,10 +15,12 @@ if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
 from suryawatch_ai.config import (  # noqa: E402
+    COMBINED_FEATURES_PATH,
     COMBINED_TIMESERIES_PATH,
     FLARE_CATALOG_PATH,
     HEL1OS_TIMESERIES_PATH,
     PARSER_WARNINGS_PATH,
+    PUBLIC_DATA_DIR,
     SOLEXS_TIMESERIES_PATH,
     ZIP_INVENTORY_PATH,
 )
@@ -33,6 +36,27 @@ def load_csv(path: Path) -> pd.DataFrame:
     if "timestamp" in df:
         df["timestamp"] = pd.to_datetime(df["timestamp"], errors="coerce")
     return df
+
+
+def load_public_json(name: str) -> pd.DataFrame:
+    path = PUBLIC_DATA_DIR / name
+    if not path.exists():
+        return pd.DataFrame()
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    if isinstance(payload, list):
+        df = pd.DataFrame(payload)
+        if "timestamp" in df:
+            df["timestamp"] = pd.to_datetime(df["timestamp"], errors="coerce")
+        return df
+    return pd.DataFrame()
+
+
+def load_metadata() -> dict[str, object]:
+    path = PUBLIC_DATA_DIR / "metadata.json"
+    if not path.exists():
+        return {}
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    return payload if isinstance(payload, dict) else {}
 
 
 def line_chart(df: pd.DataFrame, x: str, y: str, title: str, color: str) -> go.Figure:
@@ -62,10 +86,19 @@ def stretch_width_kwargs(func) -> dict[str, object]:
 
 solexs = load_csv(SOLEXS_TIMESERIES_PATH)
 hel1os = load_csv(HEL1OS_TIMESERIES_PATH)
-combined = load_csv(COMBINED_TIMESERIES_PATH)
-catalog = load_csv(FLARE_CATALOG_PATH)
+combined = load_public_json("combined_xray_features.json")
+if combined.empty:
+    combined = load_csv(COMBINED_FEATURES_PATH if COMBINED_FEATURES_PATH.exists() else COMBINED_TIMESERIES_PATH)
+catalog = load_public_json("flare_catalog.json")
+if catalog.empty:
+    catalog = load_csv(FLARE_CATALOG_PATH)
+metadata = load_metadata()
 
-st.title("SuryaWatch AI")
+st.title(str(metadata.get("project_name", "SuryaWatch AI")))
+st.caption(
+    f"{metadata.get('problem_statement', 'PS15')} | "
+    f"{metadata.get('data_source', 'Aditya-L1 SoLEXS L1 + HEL1OS L1')}"
+)
 
 status_cols = st.columns(5)
 status_cols[0].metric("ZIP inventory", status_label(ZIP_INVENTORY_PATH))
@@ -73,20 +106,41 @@ status_cols[1].metric("SoLEXS CSV", f"{len(solexs):,} rows" if not solexs.empty 
 status_cols[2].metric("HEL1OS CSV", f"{len(hel1os):,} rows" if not hel1os.empty else "Missing")
 status_cols[3].metric("Combined CSV", f"{len(combined):,} rows" if not combined.empty else "Missing")
 status_cols[4].metric("Parser warnings", status_label(PARSER_WARNINGS_PATH))
+st.info(
+    str(
+        metadata.get(
+            "note_about_raw_data",
+            "Raw data processed locally; live dashboard uses optimized processed outputs.",
+        )
+    )
+)
 
 if combined.empty:
     st.warning("No combined time-series found. Run the SuryaWatch AI pipeline first.")
 else:
     latest = combined.dropna(subset=["timestamp"]).sort_values("timestamp").tail(1)
     latest_row = latest.iloc[0] if not latest.empty else None
-    risk = latest_row.get("risk_level", "Unknown") if latest_row is not None else "Unknown"
+    latest_catalog = catalog.tail(1).iloc[0] if not catalog.empty else None
+    risk = (
+        latest_catalog.get("risk_level", latest_row.get("risk_level", "Unknown"))
+        if latest_catalog is not None and latest_row is not None
+        else latest_row.get("risk_level", "Unknown")
+        if latest_row is not None
+        else "Unknown"
+    )
     probability = latest_row.get("flare_probability", 0.0) if latest_row is not None else 0.0
-    lead_time = latest_row.get("lead_time_minutes", None) if latest_row is not None else None
+    lead_time = (
+        latest_catalog.get("lead_time", latest_row.get("lead_time_minutes", None))
+        if latest_catalog is not None and latest_row is not None
+        else latest_row.get("lead_time_minutes", None)
+        if latest_row is not None
+        else None
+    )
 
     top = st.columns([1, 1, 1, 2])
     top[0].metric("Risk level", str(risk))
     top[1].metric("Flare probability", f"{float(probability) * 100:.1f}%")
-    top[2].metric("Lead time", "N/A" if pd.isna(lead_time) else f"{int(lead_time)} min")
+    top[2].metric("Lead time", "N/A" if pd.isna(lead_time) else str(lead_time))
     top[3].metric("Latest timestamp", str(latest_row["timestamp"]) if latest_row is not None else "N/A")
 
 left, right = st.columns(2)

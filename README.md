@@ -1,175 +1,154 @@
-﻿# SuryaWatch AI
+# SuryaWatch AI
 
-SuryaWatch AI is a beginner-friendly working prototype for ISRO BAH 2026 PS15: solar flare nowcasting and forecasting using real Aditya-L1 SoLEXS Level-1 and HEL1OS Level-1 files from PRADAN.
+SuryaWatch AI is an ISRO Bharatiya Antariksh Hackathon 2026 PS15 prototype for nowcasting and forecasting solar flares using combined Aditya-L1 SoLEXS Level-1 soft X-ray data and HEL1OS Level-1 hard X-ray data.
 
-This project does not create fake science data. It inspects the ZIP files, extracts real files, maps time and signal columns where possible, and writes parser warnings with TODO placeholders when a file cannot be mapped automatically.
+Raw mission ZIP/FITS/CDF/HDF/NetCDF files stay local. The pipeline extracts and processes them on your machine, then exports small dashboard-ready JSON files under `public/data/` and `frontend/public/data/`.
 
-## Folder Structure
+## Project Structure
 
 ```text
-SuryaWatch AI/
+data/
+  raw_zips/
+    solexs/
+    hel1os/
+  extracted/
+    solexs/
+    hel1os/
+  processed/
+public/data/
+  combined_xray_features.json
+  flare_catalog.json
+  metadata.json
+src/
+  01_inspect_files.py
+  02_extract_zips.py
+  03_read_solexs.py
+  04_read_hel1os.py
+  05_align_signals.py
+  06_create_features.py
+  07_rule_detector.py
+  08_export_public_data.py
+  09_generate_report.py
+  suryawatch_ai/
+app/
+  streamlit_app.py
+frontend/
   app/
-    streamlit_app.py
-  data/
-    raw_zips/
-      solexs/
-      hel1os/
-    extracted/
-      solexs/
-      hel1os/
-  models/
-  outputs/
-  src/
-    suryawatch_ai/
+  components/
 ```
 
-## Data Used
+## Windows PowerShell Setup
 
-The prototype was staged with these real downloaded files:
+From this repository:
+
+```powershell
+python -m venv .venv
+.venv\Scripts\activate
+pip install pandas numpy scipy scikit-learn joblib astropy cdflib plotly streamlit
+```
+
+For editable package imports during development:
+
+```powershell
+pip install -e .
+```
+
+## Add Raw Aditya-L1 Files
+
+Place downloaded PRADAN ZIP files here:
 
 ```text
-data/raw_zips/solexs/AL1_SLX_L1_20260118_v1.0.zip
-data/raw_zips/hel1os/HLS_20260118_000008_43176sec_lev1_V111.zip
-data/raw_zips/hel1os/HLS_20260118_120000_43193sec_lev1_V111.zip
-data/raw_zips/hel1os/HLS_20260119_000008_43190sec_lev1_V111.zip
+data/raw_zips/solexs/
+data/raw_zips/hel1os/
 ```
 
-Detected formats so far:
+Do not commit those files. `.gitignore` excludes raw ZIPs, extracted science files, FITS/CDF/HDF/NetCDF products, and frontend build dependencies.
 
-- HEL1OS ZIPs contain FITS lightcurve, spectra, GTI, housekeeping, and small TXT files.
-- SoLEXS ZIP contains gzip-compressed OGIP/FITS products such as `.lc.gz`, `.pi.gz`, and `.gti.gz`.
-
-## Quick Run
-
-From this project folder:
+## Run the Local Processing Pipeline
 
 ```powershell
-cd "C:\Users\HP\OneDrive\Desktop\PS 15"
-.\run.bat
+python src/01_inspect_files.py
+python src/02_extract_zips.py
+python src/03_read_solexs.py
+python src/04_read_hel1os.py
+python src/05_align_signals.py
+python src/06_create_features.py
+python src/07_rule_detector.py
+python src/08_export_public_data.py
 ```
 
-This creates `.venv` if needed, installs the Python project, stages the known Aditya-L1 ZIP files into `data/raw_zips`, runs the data pipeline, and starts the legacy Streamlit UI at `http://localhost:8501`. If port `8501` is already busy, the launcher automatically uses the next available localhost port and prints the exact URL.
-
-Useful options:
+Optional report:
 
 ```powershell
-.\run.ps1 -SkipPipeline
-.\run.ps1 -SkipDataStage
-.\run.ps1 -StreamlitPort 8502
-.\run.ps1 -MissionControl
-.\run.ps1 -MissionControl -Port 3001
-.\check.ps1
+python src/09_generate_report.py
 ```
 
-`.\run.ps1 -MissionControl` starts the newer React/Next.js Mission Control dashboard at `http://127.0.0.1:3000`. `check.ps1` performs a syntax check without writing Python bytecode, runs the pipeline, starts Streamlit on a test port, verifies HTTP 200, and then stops the test server.
-
-## Deployment
-
-For Streamlit Community Cloud, use `app/streamlit_app.py` as the legacy app entry file. The included `.streamlit/config.toml` disables usage stats and runs headless.
-
-For platforms that support a `Procfile` such as Render, Railway, or Heroku-style deploys, the included `Procfile` starts Streamlit with the platform `PORT` environment variable.
-
-Important: real mission ZIP files and generated CSV outputs are intentionally ignored by git because they can be large. Stage the ZIP files under `data/raw_zips/solexs` and `data/raw_zips/hel1os`, then run the pipeline before demoing with real data.`r`n`r`n## Windows PowerShell Setup
-
-From this project folder:
-
-```powershell
-cd "C:\Users\HP\OneDrive\Desktop\PS 15"
-```
-
-If Python is not installed:
-
-```powershell
-winget install -e --id Python.Python.3.11
-```
-
-Restart PowerShell after installing Python, then run:
-
-```powershell
-cd "C:\Users\HP\OneDrive\Desktop\PS 15"
-py -3.11 -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
-python -m pip install -e .
-```
-
-If the ZIPs need to be staged again:
-
-```powershell
-.\run.ps1 -SkipPipeline
-```
-
-The launcher copies the known SoLEXS files from `C:\Users\anony\OneDrive\Documents\Isro Data\SoleXs` and HEL1OS files from `G:\Isro Data\Helosx` when those files are available.
-
-## Run the Pipeline
-
-```powershell
-python -m suryawatch_ai.pipeline
-```
-
-This writes:
+The pipeline writes local CSV products into `outputs/` and deployable JSON into:
 
 ```text
-outputs/zip_file_inventory.txt
-outputs/solexs_timeseries.csv
-outputs/hel1os_timeseries.csv
-outputs/combined_xray_timeseries.csv
-outputs/flare_catalog.csv
-outputs/parser_warnings.txt
+public/data/
+frontend/public/data/
 ```
 
-To reuse already extracted files:
+`frontend/public/data/` lets the Next.js dashboard load `/data/combined_xray_features.json`, `/data/flare_catalog.json`, and `/data/metadata.json` on Vercel without local raw data.
+
+## Launch Dashboards
+
+Streamlit:
 
 ```powershell
-python -m suryawatch_ai.pipeline --skip-extract
+streamlit run app/streamlit_app.py
 ```
 
-## Optional RandomForest Prototype
+Next.js:
 
-The first version uses rule-based flare detection. A RandomForestClassifier script is included, but it should be treated as a prototype unless expert labels are supplied.
+```powershell
+cd frontend
+npm install
+npm run dev
+```
 
-For real labels, create:
+Open the printed localhost URL. The Next.js app reads only optimized public JSON files.
+
+## Push to GitHub
+
+After regenerating public outputs:
+
+```powershell
+git add .
+git commit -m "Add PS15 SuryaWatch AI processed Aditya-L1 data dashboard"
+git push -u origin main
+```
+
+Before pushing, check that no raw files are staged:
+
+```powershell
+git status --short
+```
+
+## Deploy on Vercel
+
+Use the `frontend` directory as the Vercel project root.
+
+Build settings:
 
 ```text
-outputs/flare_labels.csv
+Framework Preset: Next.js
+Root Directory: frontend
+Build Command: npm run build
+Output Directory: .next
 ```
 
-with:
+Commit `frontend/public/data/*.json` before deployment. Vercel will serve those files at `/data/*.json`.
 
-```text
-timestamp,label
-2026-01-18T12:34:00,1
-2026-01-18T12:50:00,0
-```
+## Add New SoLEXS/HEL1OS Dates Later
 
-Then run:
+1. Download new SoLEXS and HEL1OS Level-1 ZIPs locally.
+2. Put them into `data/raw_zips/solexs/` and `data/raw_zips/hel1os/`.
+3. Re-run scripts `01` through `08`.
+4. Review `outputs/file_inventory.txt` and `outputs/parser_warnings.txt`.
+5. Commit only code and processed `public/data` / `frontend/public/data` outputs.
 
-```powershell
-python -m suryawatch_ai.train_model
-python -m suryawatch_ai.features
-```
+## Scientific Limits
 
-If no label file exists, the training script uses weak labels from the rule-based detector and prints that label source.
-
-## Launch Dashboard
-
-```powershell
-.\run.bat
-```
-
-If the CSV outputs are already current and you only want to restart the dashboard:
-
-```powershell
-.\run.ps1 -SkipPipeline
-```
-
-The default dashboard is the legacy Streamlit UI. To open the newer React/Next.js Mission Control interface with the animated hero, 3D-style Sun visualization, prediction panel, alerts, Earth impact view, mission timeline, charts, source status, flare catalog, parser warnings, and live telemetry loaded from the generated `outputs` files, run `.\run.ps1 -MissionControl`.
-
-## Current Scientific Limits
-
-- This is a prototype, not an operational flare alert system.
-- The rule-based detector estimates flare risk from soft X-ray rise above background plus hard X-ray spike behavior.
-- The RandomForest model is not scientifically validated unless trained with expert flare labels.
-- If a Level-1 file has columns that cannot be mapped automatically, the pipeline records the file in `outputs/parser_warnings.txt` and does not fabricate a signal.
-
-
+This is a prototype, not an operational alert system. Automatic FITS/CDF variable detection chooses calibrated flux when it can identify it; otherwise it uses count-rate or total-count style columns as prototype signals and records unmapped files in parser warnings. The flare probability is rule-based unless you add validated labels and train the optional RandomForest model.

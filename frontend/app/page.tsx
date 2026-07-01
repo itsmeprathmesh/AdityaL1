@@ -2,7 +2,13 @@
 
 import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
-import type { TelemetryPayload } from "@/lib/telemetry";
+import {
+  buildTelemetryPayloadFromPublicData,
+  type PublicCatalogRow,
+  type PublicFeatureRow,
+  type PublicMetadata,
+  type TelemetryPayload
+} from "@/lib/telemetry";
 import { AlertsSection } from "@/components/alerts-section";
 import { DashboardGrid } from "@/components/dashboard-grid";
 import { EarthImpact } from "@/components/earth-impact";
@@ -56,19 +62,29 @@ export default function Home() {
   useEffect(() => {
     let active = true;
 
+    async function fetchJson<T>(url: string, fallback: T): Promise<T> {
+      const response = await fetch(url, { cache: "no-store" });
+      if (!response.ok) {
+        return fallback;
+      }
+      return (await response.json()) as T;
+    }
+
     async function loadTelemetry() {
       try {
-        const response = await fetch("/api/telemetry", { cache: "no-store" });
-        if (!response.ok) {
-          throw new Error(`Telemetry request failed with ${response.status}`);
-        }
-        const payload = (await response.json()) as TelemetryPayload;
+        const [features, catalog, metadata] = await Promise.all([
+          fetchJson<PublicFeatureRow[]>("/data/combined_xray_features.json", []),
+          fetchJson<PublicCatalogRow[]>("/data/flare_catalog.json", []),
+          fetchJson<PublicMetadata>("/data/metadata.json", {})
+        ]);
+        const payload = buildTelemetryPayloadFromPublicData(features, catalog, metadata);
         if (active) {
           setTelemetry(payload);
+          setError(null);
         }
       } catch (caught) {
         if (active) {
-          setError(caught instanceof Error ? caught.message : "Telemetry request failed");
+          setError(caught instanceof Error ? caught.message : "Public data load failed");
         }
       }
     }
